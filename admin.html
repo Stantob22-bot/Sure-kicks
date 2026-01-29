@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - SureKicks</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-futbol"></i> SureKicks Admin
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="admin.html" class="active">Admin Panel</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Admin Container -->
+    <div class="admin-container">
+        <div class="admin-sidebar">
+            <div class="sidebar-menu">
+                <h3>Admin Menu</h3>
+                <ul class="menu-list">
+                    <li><a href="#dashboard" class="menu-link active" onclick="switchTab('dashboard')">
+                        <i class="fas fa-chart-line"></i> Dashboard
+                    </a></li>
+                    <li><a href="#predictions" class="menu-link" onclick="switchTab('predictions')">
+                        <i class="fas fa-soccer-ball"></i> Upload Predictions
+                    </a></li>
+                    <li><a href="#results" class="menu-link" onclick="switchTab('results')">
+                        <i class="fas fa-check-circle"></i> Upload Results
+                    </a></li>
+                    <li><a href="#statistics" class="menu-link" onclick="switchTab('statistics')">
+                        <i class="fas fa-chart-pie"></i> Update Statistics
+                    </a></li>
+                    <li><a href="#manage" class="menu-link" onclick="switchTab('manage')">
+                        <i class="fas fa-list"></i> Manage Data
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="admin-content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="tab-header">
+                    <h2>Dashboard</h2>
+                    <p>Quick overview of your predictions and results</p>
+                </div>
+
+                <div class="stats-overview">
+                    <div class="stat-box">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h4>Total Predictions</h4>
+                            <p class="stat-value" id="totalPred">1,250+</p>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h4>Accuracy Rate</h4>
+                            <p class="stat-value" id="accuracyRate">78%</p>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h4>Winning Predictions</h4>
+                            <p class="stat-value" id="winningPred">975+</p>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h4>Predictions Today</h4>
+                            <p class="stat-value" id="todayPred">5</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Predictions Tab -->
+            <div id="predictions" class="tab-content">
+                <div class="tab-header">
+                    <h2>Upload Predictions</h2>
+                    <p>Add new match predictions to the system</p>
+                </div>
+
+                <form id="predictionForm" class="admin-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>League *</label>
+                            <select name="league" required>
+                                <option value="">Select League</option>
+                                <option value="Premier League">Premier League</option>
+                                <option value="La Liga">La Liga</option>
+                                <option value="Serie A">Serie A</option>
+                                <option value="Bundesliga">Bundesliga</option>
+                                <option value="Champions League">Champions League</option>
+                                <option value="Europa League">Europa League</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Home Team *</label>
+                            <input type="text" name="homeTeam" placeholder="Enter home team" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Away Team *</label>
+                            <input type="text" name="awayTeam" placeholder="Enter away team" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Match Date *</label>
+                            <input type="date" name="matchDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Match Time *</label>
+                            <input type="time" name="matchTime" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Prediction Type *</label>
+                            <select name="predictionType" required>
+                                <option value="">Select Prediction</option>
+                                <option value="Over 2.5 Goals">Over 2.5 Goals</option>
+                                <option value="Under 2.5 Goals">Under 2.5 Goals</option>
+                                <option value="Over 1.5 Goals">Over 1.5 Goals</option>
+                                <option value="Under 1.5 Goals">Under 1.5 Goals</option>
+                                <option value="Home Win">Home Win</option>
+                                <option value="Away Win">Away Win</option>
+                                <option value="Draw">Draw</option>
+                                <option value="Both Teams to Score">Both Teams to Score</option>
+                                <option value="BTTS No">BTTS No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Odds *</label>
+                            <input type="number" name="odds" step="0.01" placeholder="e.g., 1.85" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Confidence Level *</label>
+                            <select name="confidence" required>
+                                <option value="">Select Confidence</option>
+                                <option value="Low">Low (50-60%)</option>
+                                <option value="Medium">Medium (61-75%)</option>
+                                <option value="High">High (76-85%)</option>
+                                <option value="Very High">Very High (86-95%)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Analysis/Notes</label>
+                            <textarea name="analysis" placeholder="Add prediction analysis (optional)" rows="4"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Prediction
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            <i class="fas fa-redo"></i> Clear Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Upload Results Tab -->
+            <div id="results" class="tab-content">
+                <div class="tab-header">
+                    <h2>Upload Results</h2>
+                    <p>Record prediction results and match outcomes</p>
+                </div>
+
+                <form id="resultsForm" class="admin-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Match Date *</label>
+                            <input type="date" name="resultDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Home Team *</label>
+                            <input type="text" name="resultHomeTeam" placeholder="Enter home team" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Away Team *</label>
+                            <input type="text" name="resultAwayTeam" placeholder="Enter away team" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Prediction Made *</label>
+                            <input type="text" name="predictionMade" placeholder="e.g., Over 2.5 Goals" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Home Team Goals *</label>
+                            <input type="number" name="homeGoals" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Away Team Goals *</label>
+                            <input type="number" name="awayGoals" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Result Status *</label>
+                            <select name="status" required>
+                                <option value="">Select Status</option>
+                                <option value="Win">✓ Win</option>
+                                <option value="Loss">✗ Loss</option>
+                                <option value="Pending">⏳ Pending</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Odds Achieved</label>
+                            <input type="number" name="oddsAchieved" step="0.01" placeholder="Final odds (optional)">
+                        </div>
+
+                        <div class="form-group">
+                            <label>League</label>
+                            <select name="resultLeague">
+                                <option value="">Select League</option>
+                                <option value="Premier League">Premier League</option>
+                                <option value="La Liga">La Liga</option>
+                                <option value="Serie A">Serie A</option>
+                                <option value="Bundesliga">Bundesliga</option>
+                                <option value="Champions League">Champions League</option>
+                                <option value="Europa League">Europa League</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Result
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            <i class="fas fa-redo"></i> Clear Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Update Statistics Tab -->
+            <div id="statistics" class="tab-content">
+                <div class="tab-header">
+                    <h2>Update Statistics</h2>
+                    <p>Update your platform statistics</p>
+                </div>
+
+                <form id="statisticsForm" class="admin-form">
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label>Total Predictions *</label>
+                            <input type="number" name="totalPredictions" placeholder="1250" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Accuracy Rate (%) *</label>
+                            <input type="number" name="accuracyPercentage" min="0" max="100" step="0.1" placeholder="78" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Winning Predictions *</label>
+                            <input type="number" name="winningPredictions" placeholder="975" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Active Users *</label>
+                            <input type="number" name="activeUsers" placeholder="50000" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Countries Served *</label>
+                            <input type="number" name="countriesServed" placeholder="150" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-sync"></i> Update Statistics
+                        </button>
+                    </div>
+                </form>
+
+                <div class="stats-preview">
+                    <h3>Current Statistics Preview</h3>
+                    <div class="preview-grid">
+                        <div class="preview-item">
+                            <span class="preview-label">Total Predictions:</span>
+                            <span class="preview-value" id="prevTotalPred">1,250+</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-label">Accuracy Rate:</span>
+                            <span class="preview-value" id="prevAccuracy">78%</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-label">Winning Predictions:</span>
+                            <span class="preview-value" id="prevWinning">975+</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-label">Active Users:</span>
+                            <span class="preview-value" id="prevUsers">50K+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Data Tab -->
+            <div id="manage" class="tab-content">
+                <div class="tab-header">
+                    <h2>Manage Data</h2>
+                    <p>View and manage existing predictions and results</p>
+                </div>
+
+                <div class="manage-tabs">
+                    <button class="manage-tab-btn active" onclick="switchManageTab('predictions-list')">
+                        <i class="fas fa-list"></i> Predictions
+                    </button>
+                    <button class="manage-tab-btn" onclick="switchManageTab('results-list')">
+                        <i class="fas fa-check-square"></i> Results
+                    </button>
+                </div>
+
+                <!-- Predictions List -->
+                <div id="predictions-list" class="manage-tab-content active">
+                    <table class="manage-table">
+                        <thead>
+                            <tr>
+                                <th>Date/Time</th>
+                                <th>Match</th>
+                                <th>League</th>
+                                <th>Prediction</th>
+                                <th>Odds</th>
+                                <th>Confidence</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="predictionsTableBody">
+                            <tr>
+                                <td>Jan 15, 2024 20:00</td>
+                                <td>Team A vs Team B</td>
+                                <td>Premier League</td>
+                                <td>Over 2.5 Goals</td>
+                                <td>1.85</td>
+                                <td><span class="badge-high">High</span></td>
+                                <td>
+                                    <button class="btn-small btn-edit">Edit</button>
+                                    <button class="btn-small btn-delete">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Jan 15, 2024 21:30</td>
+                                <td>Team C vs Team D</td>
+                                <td>La Liga</td>
+                                <td>Home Win</td>
+                                <td>2.10</td>
+                                <td><span class="badge-high">High</span></td>
+                                <td>
+                                    <button class="btn-small btn-edit">Edit</button>
+                                    <button class="btn-small btn-delete">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Results List -->
+                <div id="results-list" class="manage-tab-content">
+                    <table class="manage-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Match</th>
+                                <th>Prediction</th>
+                                <th>Result</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody">
+                            <tr>
+                                <td>2024-01-14</td>
+                                <td>Team A vs Team B</td>
+                                <td>Over 2.5</td>
+                                <td>3-1</td>
+                                <td><span class="badge-success">✓ Win</span></td>
+                                <td>
+                                    <button class="btn-small btn-edit">Edit</button>
+                                    <button class="btn-small btn-delete">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2024-01-13</td>
+                                <td>Team C vs Team D</td>
+                                <td>Home Win</td>
+                                <td>2-2</td>
+                                <td><span class="badge-loss">✗ Loss</span></td>
+                                <td>
+                                    <button class="btn-small btn-edit">Edit</button>
+                                    <button class="btn-small btn-delete">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Age Restriction Banner -->
+    <div class="age-restriction-banner">
+        <span class="blink-sign">🔞</span>
+        <span class="banner-text">18+ ONLY - Admin Panel</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 SureKicks Admin Panel. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab switching
+        function switchTab(tabName) {
+            const contents = document.querySelectorAll('.tab-content');
+            const links = document.querySelectorAll('.menu-link');
+            
+            contents.forEach(content => content.classList.remove('active'));
+            links.forEach(link => link.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.closest('.menu-link').classList.add('active');
+        }
+
+        function switchManageTab(tabName) {
+            const contents = document.querySelectorAll('.manage-tab-content');
+            const buttons = document.querySelectorAll('.manage-tab-btn');
+            
+            contents.forEach(content => content.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.closest('.manage-tab-btn').classList.add('active');
+        }
+
+        // Form submissions
+        document.getElementById('predictionForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Prediction added successfully!');
+            this.reset();
+        });
+
+        document.getElementById('resultsForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Result saved successfully!');
+            this.reset();
+        });
+
+        document.getElementById('statisticsForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Statistics updated successfully!');
+            this.reset();
+        });
+
+        // Logout function
+        function logout() {
+            if(confirm('Are you sure you want to logout?')) {
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>
